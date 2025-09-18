@@ -1,3 +1,4 @@
+from nonebot.plugin import on_regex
 from nonebot_plugin_alconna import Args, Option, Alconna, on_alconna
 
 
@@ -20,19 +21,25 @@ from nonebot_plugin_alconna import Args, Option, Alconna, on_alconna
 #     arguments=["{tags}", "-n", "{num}"],
 #     prefix=True,
 # )
+
 draw_matcher = on_alconna(
     Alconna(
-        "抽干员",
-        Option("-n", Args["num", str, "1"], help_text="数量"),
+        "arknights_draw",
+        Args["num", str, "1"],  # Positional argument for number
+        Args["is_new", bool, False],  # Positional argument for weighted draw
     ),
     priority=5,
     block=True,
 )
 
+# Shortcut for regular draw
 draw_matcher.shortcut(
-    r"^抽干员(?P<num>.*)连",
-    command="抽干员",
-    arguments=["-n", "{num}"],
+    r"^抽干员(?P<num>.*)", command="arknights_draw", arguments=["{num}", False]
+)
+
+# Shortcut for new weighted draw
+draw_matcher.shortcut(
+    r"^抽新干员(?P<num>.*)", command="arknights_draw", arguments=["{num}", True]
 )
 
 draw_info_matcher = on_alconna(
@@ -103,4 +110,3 @@ voice_guess_matcher = on_alconna(
     priority=5,
     block=True,
 )
-

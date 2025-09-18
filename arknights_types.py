@@ -51,8 +51,8 @@ class DrawHandleCtx(BaseModel):
         return self.session.id1
 
 
-DrawResultType = tuple[str, int]
-"""干员名字,抽到的次数"""
+DrawResultType = tuple[str, int, int | None]
+"""干员名字, 抽到的次数, 如果是六星则为保底次数"""
 
 VoicePartType = tuple[str, str, str]
 """语音title、语音文本、语音标识号"""
