@@ -26,7 +26,7 @@ __plugin_meta__ = PluginMetadata(
     """,
     extra=PluginExtraData(
         author="sophisticate9008",
-        version="0.3",
+        version="0.4",
         menu_type="群内小游戏",
         plugin_type=PluginType.NORMAL,
         configs=[
