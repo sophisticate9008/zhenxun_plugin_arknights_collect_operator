@@ -32,7 +32,7 @@ class Constant:
     voice_jp_url: str = (
         "https://torappu.prts.wiki/assets/audio/voice/{}/{}?filename={}.wav"
     )
-    voice_text_url: str = "https://prts.wiki/index.php?title={}/语音记录&action=edit"
+    voice_text_url: str = "https://prts.wiki/w/{}?action=edit"
     char_portrait_url: str = "https://torappu.prts.wiki/assets/char_portrait/{}_1.png"
     new_operator_page_url: str = "https://prts.wiki/w/%E9%A6%96%E9%A1%B5"
     file_path = DATA_PATH / "arknights_collect_operator/"

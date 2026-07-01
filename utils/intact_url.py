@@ -2,6 +2,7 @@ import re
 import random
 import asyncio
 from hashlib import md5
+from urllib.parse import quote
 
 from lxml import etree  # type: ignore
 
@@ -94,7 +95,8 @@ async def get_voice_url_and_text(name: str, title: str) -> VoiceUrlResultType | 
         count = 0
         while count < 3:
             try:
-                html_text = await fetch_html_text(url_text.format(name))
+                voice_page = quote(f"{name}/语音记录", safe="/")
+                html_text = await fetch_html_text(url_text.format(voice_page))
                 if html_text:
                     list_voice_parts = parse_voice_data(html_text)
                     global_arg.voice_infos[name] = list_voice_parts

@@ -295,13 +295,17 @@ async def _(session: EventSession, info_type: Match[str]):
 
 
 def str_to_num(_str: str) -> int:
+    _str = _str.strip()
     if not _str:
         return 1
     if _str.isdigit():
         return int(_str)
     chinese_num_map = {
+        "零": 0,
+        "〇": 0,
         "一": 1,
         "二": 2,
+        "两": 2,
         "三": 3,
         "四": 4,
         "五": 5,
@@ -312,21 +316,18 @@ def str_to_num(_str: str) -> int:
         "十": 10,
         "百": 100,
     }
-    num = 0
-    temp = 0
-    unit = 1
-    for char in reversed(_str):
-        if char in chinese_num_map:
-            val = chinese_num_map[char]
-            if val >= 10:
-                if val > unit:
-                    unit = val
-                else:
-                    unit *= val
-            else:
-                num += val * unit
+    if any(char not in chinese_num_map for char in _str):
+        return 1
+
+    total = 0
+    section = 0
+    for char in _str:
+        val = chinese_num_map[char]
+        if val >= 10:
+            section = max(section, 1) * val
+            total += section
+            section = 0
         else:
-            return 1  # Not a valid chinese number string
-    if temp > 0:
-        num += temp
-    return num if num > 0 else 1
+            section = val
+    total += section
+    return total if total > 0 else 1
